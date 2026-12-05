@@ -1,0 +1,28 @@
+<!-- Costume roots -->
+<players root="gfx/characters/costumes/"
+	 portraitroot="gfx/characters/ui/"
+	 nameimageroot="gfx/characters/ui/">
+
+	<!-- Gremio data -->
+	<player name="Gremio"
+		skin="gremio_skin.png"
+		skinColor="-1"
+		nameimage="gremio_name.png"
+		portrait="gremio_portrait.png"
+		costumeSuffix="gremio"
+
+		heartcontainers="4"
+		redhearts="4"
+		soulhearts="2"
+
+		speedmodifier="-0.35"
+		tearsmodifier="-0.4"
+		tearsmultiplier="0.8"
+		damagemultiplier="0.75"
+		rangemodifier="-1"
+		shotspeedmodifier="-0.2"
+		luckmodifier="-1"
+
+		birthright="(Not implemented yet)"/>
+	
+</players>
