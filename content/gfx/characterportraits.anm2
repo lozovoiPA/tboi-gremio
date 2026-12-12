@@ -1,5 +1,5 @@
 <AnimatedActor>
-	<Info CreatedBy="Unknown" CreatedOn="12/5/2026 10:40:32 PM" Version="7" Fps="30"/>
+	<Info CreatedBy="Unknown" CreatedOn="11.12.2026 23:08:28" Version="8" Fps="30"/>
 	<Content>
 		<Spritesheets>
 			<Spritesheet Path="CharacterMenu.png" Id="0"/>
