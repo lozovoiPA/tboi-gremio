@@ -1,3 +1,22 @@
 <items gfxroot="gfx/items/" version="1">
-    <null id="1" name="Gremio's stat growth" persistent="true" customcache="statmultiplier"/>
+    <null 
+		id="1"
+		name="Gremio's stat growth"
+		persistent="true"
+		customcache="statmultiplier"
+	/>
+	<active
+		id="2"
+		name="Yummy Stew"
+		customcache="statmultiplier decayspeed"
+		description="Cooking on the go"
+		gfx="yummystew.png"
+		tags="offensive"
+		
+		chargetype="normal"
+		maxcharges="4"
+		
+		quality="3"
+		craftquality="2"
+	/>
 </items>

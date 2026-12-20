@@ -17,13 +17,13 @@
 		heartcontainers="4"
 		redhearts="4"
 		soulhearts="2"
+		items="Yummy Stew"
 
-		speedmodifier="-0.35"
+		speedmodifier="-0.15"
 		tearsmultiplier="0.95"
 		damagemultiplier="0.95"
 		rangemodifier="-1"
 		shotspeedmodifier="-0.2"
-		luckmodifier="-1"
 
 		birthright="(Not implemented yet)"
 	/>

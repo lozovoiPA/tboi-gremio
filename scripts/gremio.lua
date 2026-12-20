@@ -3,9 +3,14 @@ local mod = GensoMod
 PLAYER_GREMIO = Isaac.GetPlayerTypeByName("Gremio")
 ID_GREMIO_STAT_GROWTH = Isaac.GetNullItemIdByName("Gremio's stat growth")
 
+
 gremioStatGrowthOn = false
 finishVanillaStatMultiplierEval = false
 newStatMultiplier = 0
+
+REMOVE_TYPE_PERMANENT = 0
+REMOVE_TYPE_TEMPORARY = 1
+removeType = 0
 
 -- CUSTOM_CACHE eval
 mod:AddCallback(
@@ -39,32 +44,23 @@ mod:AddCallback(
 		return
 	end
 	
-	-- Okay so we need custom tagged updates because
-	-- We need to get finished statmuliplier cache.
-	-- Vanilla intermideate values do not appear in :GetCustomCacheValue
-	-- if we are parsing in the same tag
-	-- so we have to push another tag so that statmultiplier finishes calculating
-	-- then we get finished statmultiplier and can update it properly
-	-- the reason for that is Cracked Crown seemingly sets multiplier as 1 + n * 0.2 where n is the number of trinket
-	-- so instead of using existing statmultiplier it always starts counting from 1
-	-- which makes it impossible to simply add to the previous cached value
 	if customCacheTag == "statmultiplier" then
 		local effects = player:GetEffects()
-		
-		
-		-- TODO; merge this together but probably keep update tags separate
-		-- for clarity? idk I barely managed to understand how this tagging update works
-		-- ALSO: DO NOT USE AddCustomCacheTag with true, it for some reason leads to infinite tag generation
-		-- idk why it doesn't make sense
+
 		if effects:HasNullEffect(ID_GREMIO_STAT_GROWTH) then
-			if newStatMultiplier == 0 then
-				player:AddCustomCacheTag("gremiostatupdate", false)
+			if effects:HasCollectibleEffect(ID_YUMMY_STEW) then
+				effects:RemoveNullEffect(ID_GREMIO_STAT_GROWTH)
+				removeType = REMOVE_TYPE_TEMPORARY
 			else
-				local statMultiplier = newStatMultiplier
-				newStatMultiplier = 0
-				gremioStatGrowthOn = true
-				Isaac.ConsoleOutput("Post Gremio statModifier: "..tostring(statMultiplier).."\n")
-				return statMultiplier
+				if newStatMultiplier == 0 then
+					player:AddCustomCacheTag("gremiostatupdate", false)
+				else
+					local statMultiplier = newStatMultiplier
+					newStatMultiplier = 0
+					gremioStatGrowthOn = true
+					Isaac.ConsoleOutput("Post Gremio statModifier: "..tostring(statMultiplier).."\n")
+					return statMultiplier
+				end
 			end
 		elseif gremioStatGrowthOn then
 			if newStatMultiplier == 0 then
@@ -76,9 +72,9 @@ mod:AddCallback(
 				Isaac.ConsoleOutput("Clean statModifier: "..tostring(statMultiplier).."\n")
 				return statMultiplier
 			end
+		elseif removeType == REMOVE_TYPE_TEMPORARY then
+			effects:AddNullEffect(ID_GREMIO_STAT_GROWTH, false, 1)
 		end
-		
-		
 	end
 end)
 
